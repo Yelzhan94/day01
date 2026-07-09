@@ -1,18 +1,24 @@
 #!/bin/bash
 
-echo "===== SYSTEM INFO ====="
-echo "Hostname: $(hostname)"
-echo "User: $(whoami)"
-echo "Date: $(date)"
-echo "Kernel: $(uname -r)"
-echo "Uptime:"
-uptime
-echo
-echo "Disk usage:"
-df -h
-echo "Ram usage:"
-top
-echo "IP address:"
-ifconfig
-echo "procceses:"
-ps
+echo "=== ПРОВЕРКА СЕРВЕРА DEVOPS-MASTER ==="
+echo ""
+
+# 0. Показываем IP-адрес
+echo "0. Сетевой IP-адрес:"
+ip route get 1 | awk '{print $7}'
+echo ""
+
+# 1. Проверяем свободные гигабайты
+echo "1. Свободное место на дисках (в Гб):"
+df -h /
+echo ""
+
+# 2. Проверяем свободные inode (карточки файлов)
+echo "2. Состояние Inodes (лимит файлов):"
+df -i /
+echo ""
+
+# 3. Показываем топ-3 процесса по памяти
+echo "3. Самые прожорливые процессы:"
+ps aux --sort=-%mem | head -n 4
+
